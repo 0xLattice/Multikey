@@ -45,4 +45,15 @@ final class MultikeyTests: XCTestCase {
         let decoded = try Multikey.decode(fromHex: hex)
         XCTAssertEqual(decoded, mk)
     }
+
+    /// The multicodec table registers `slhdsa-sha2-128s-pub` as 0x1220, whose
+    /// varint is `a0 24`.
+    func testSLHDSASHA2128sKeyUsesItsRegisteredCode() throws {
+        let keyBytes = Data(repeating: 0x5a, count: 32)
+        let mk = Multikey(keyType: .slhDSASHA2128s, keyBytes: keyBytes)
+        XCTAssertEqual(mk.hexEncoded, "a024" + String(repeating: "5a", count: 32))
+        let decoded = try Multikey.decode(fromHex: mk.hexEncoded)
+        XCTAssertEqual(decoded, mk)
+        XCTAssertEqual(decoded.keyType.name, "slh-dsa-sha2-128s")
+    }
 }

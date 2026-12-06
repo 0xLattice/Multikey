@@ -11,6 +11,7 @@ public enum KeyType: UInt64, Sendable, Codable, CaseIterable {
     case mlDSA44    = 0x1205   // ML-DSA-44  (Dilithium level 2)
     case mlDSA65    = 0x1207   // ML-DSA-65  (Dilithium level 3)
     case mlDSA87    = 0x1208   // ML-DSA-87  (Dilithium level 5)
+    case slhDSASHA2128s = 0x1220   // SLH-DSA-SHA2-128s (FIPS 205), `slhdsa-sha2-128s-pub`
 
     public var name: String {
         switch self {
@@ -22,6 +23,7 @@ public enum KeyType: UInt64, Sendable, Codable, CaseIterable {
         case .mlDSA44:   return "ml-dsa-44"
         case .mlDSA65:   return "ml-dsa-65"
         case .mlDSA87:   return "ml-dsa-87"
+        case .slhDSASHA2128s: return "slh-dsa-sha2-128s"
         }
     }
 }
